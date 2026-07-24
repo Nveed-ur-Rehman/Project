@@ -1,0 +1,1643 @@
+/* =====================================
+   HABIT TRACKER DASHBOARD
+   PROFESSIONAL CSS
+   PART 1
+===================================== */
+
+
+/* =========================
+   GLOBAL RESET
+========================= */
+
+*{
+
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+
+}
+
+
+body{
+
+    min-height:100vh;
+
+    background:
+
+    linear-gradient(
+        135deg,
+        #667eea,
+        #764ba2,
+        #2563eb
+    );
+
+    background-size:300% 300%;
+
+    animation:bgAnimation 12s infinite alternate;
+
+    color:#1f2937;
+
+}
+
+
+/* Animated Background */
+
+@keyframes bgAnimation{
+
+    0%{
+
+        background-position:left top;
+
+    }
+
+    100%{
+
+        background-position:right bottom;
+
+    }
+
+}
+
+
+/* =========================
+   MAIN CONTAINER
+========================= */
+
+
+.container{
+
+    width:90%;
+
+    max-width:1200px;
+
+    margin:auto;
+
+    padding:30px 0;
+
+}
+
+
+
+/* =========================
+   HEADER
+========================= */
+
+
+.header{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    gap:20px;
+
+    margin-bottom:30px;
+
+}
+
+
+
+/* LEFT HEADER */
+
+.headerLeft{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:18px;
+
+}
+
+
+.headerLeft h1{
+
+    color:white;
+
+    font-size:32px;
+
+    font-weight:700;
+
+}
+
+
+.headerLeft p{
+
+    color:#e0e7ff;
+
+    font-size:15px;
+
+}
+
+
+
+/* LOGO */
+
+.logo{
+
+    width:70px;
+
+    height:70px;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    border-radius:20px;
+
+    background:white;
+
+    color:#f97316;
+
+    font-size:32px;
+
+    box-shadow:
+
+    0 10px 30px rgba(0,0,0,.2);
+
+}
+
+
+
+/* =========================
+   HEADER RIGHT
+========================= */
+
+
+.headerRight{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:15px;
+
+}
+
+
+
+/* DATE CLOCK CARDS */
+
+
+.topCard{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:12px;
+
+    padding:14px 18px;
+
+    border-radius:18px;
+
+    background:
+
+    rgba(255,255,255,.18);
+
+    backdrop-filter:blur(15px);
+
+    color:white;
+
+    border:
+
+    1px solid rgba(255,255,255,.25);
+
+}
+
+
+
+.topCard i{
+
+    font-size:25px;
+
+    color:#fde68a;
+
+}
+
+
+.topCard small{
+
+    display:block;
+
+    font-size:12px;
+
+    color:#e0e7ff;
+
+}
+
+
+.topCard h3{
+
+    font-size:15px;
+
+    color:white;
+
+}
+
+
+
+/* THEME BUTTON */
+
+
+#themeBtn{
+
+    width:50px;
+
+    height:50px;
+
+    border:none;
+
+    border-radius:50%;
+
+    cursor:pointer;
+
+    background:white;
+
+    color:#4f46e5;
+
+    font-size:20px;
+
+    transition:.3s;
+
+}
+
+
+
+#themeBtn:hover{
+
+    transform:rotate(20deg) scale(1.1);
+
+}
+
+
+
+/* =========================
+   WELCOME CARD
+========================= */
+
+
+.welcomeCard{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    padding:35px;
+
+    border-radius:30px;
+
+    margin-bottom:30px;
+
+
+    background:
+
+    rgba(255,255,255,.18);
+
+    backdrop-filter:blur(20px);
+
+
+    border:
+
+    1px solid rgba(255,255,255,.3);
+
+
+    color:white;
+
+    box-shadow:
+
+    0 20px 40px rgba(0,0,0,.15);
+
+}
+
+
+
+.welcomeCard h2{
+
+    font-size:30px;
+
+    margin-bottom:10px;
+
+}
+
+
+
+.welcomeCard p{
+
+    max-width:700px;
+
+    line-height:1.7;
+
+    color:#f1f5f9;
+
+}
+
+
+
+/* WELCOME ICON */
+
+
+.welcomeIcon{
+
+    width:120px;
+
+    height:120px;
+
+    border-radius:50%;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    background:white;
+
+    color:#22c55e;
+
+    font-size:55px;
+
+    animation:float 3s infinite ease-in-out;
+
+}
+
+
+
+/* Floating Animation */
+
+
+@keyframes float{
+
+
+    0%,100%{
+
+        transform:translateY(0);
+
+    }
+
+
+    50%{
+
+        transform:translateY(-15px);
+
+    }
+
+}
+/* =====================================
+   CSS PART 2
+   STATISTICS + FORMS + ACTIONS
+===================================== */
+
+
+/* =========================
+   STATISTICS SECTION
+========================= */
+
+
+.stats{
+
+    display:grid;
+
+    grid-template-columns:repeat(4,1fr);
+
+    gap:20px;
+
+    margin-bottom:30px;
+
+}
+
+
+
+.statCard{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:18px;
+
+    padding:25px;
+
+    border-radius:25px;
+
+    background:
+
+    rgba(255,255,255,.18);
+
+    backdrop-filter:blur(15px);
+
+    border:
+
+    1px solid rgba(255,255,255,.25);
+
+    color:white;
+
+    box-shadow:
+
+    0 15px 35px rgba(0,0,0,.15);
+
+    transition:.3s;
+
+}
+
+
+
+.statCard:hover{
+
+    transform:translateY(-8px);
+
+}
+
+
+
+.statCard i{
+
+    width:60px;
+
+    height:60px;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    border-radius:18px;
+
+    background:white;
+
+    color:#6366f1;
+
+    font-size:28px;
+
+}
+
+
+
+.statCard h2{
+
+    font-size:30px;
+
+    color:white;
+
+}
+
+
+
+.statCard p{
+
+    color:#e0e7ff;
+
+    font-size:14px;
+
+}
+
+
+
+/* =========================
+   GLASS SECTIONS
+========================= */
+
+
+.glass{
+
+    background:
+
+    rgba(255,255,255,.18);
+
+    backdrop-filter:blur(20px);
+
+    border:
+
+    1px solid rgba(255,255,255,.25);
+
+    border-radius:30px;
+
+    padding:30px;
+
+    margin-bottom:25px;
+
+    box-shadow:
+
+    0 20px 40px rgba(0,0,0,.15);
+
+    color:white;
+
+}
+
+
+
+.glass h2{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:12px;
+
+    margin-bottom:20px;
+
+    font-size:24px;
+
+}
+
+
+
+/* =========================
+   ADD HABIT FORM
+========================= */
+
+
+#habitForm{
+
+    display:flex;
+
+    gap:15px;
+
+}
+
+
+
+#habitInput{
+
+    flex:1;
+
+    padding:16px 20px;
+
+    border:none;
+
+    outline:none;
+
+    border-radius:15px;
+
+    font-size:16px;
+
+    background:white;
+
+}
+
+
+
+#habitForm button{
+
+    padding:16px 30px;
+
+    border:none;
+
+    border-radius:15px;
+
+    cursor:pointer;
+
+    background:
+
+    linear-gradient(
+        135deg,
+        #22c55e,
+        #16a34a
+    );
+
+    color:white;
+
+    font-size:16px;
+
+    font-weight:600;
+
+    transition:.3s;
+
+}
+
+
+
+#habitForm button:hover{
+
+    transform:scale(1.05);
+
+}
+
+
+
+/* =========================
+   QUICK ACTION BUTTONS
+========================= */
+
+
+.actionButtons{
+
+    display:flex;
+
+    flex-wrap:wrap;
+
+    gap:15px;
+
+}
+
+
+
+.actionButtons button{
+
+    padding:14px 22px;
+
+    border:none;
+
+    border-radius:15px;
+
+    cursor:pointer;
+
+    color:white;
+
+    font-weight:600;
+
+    font-size:15px;
+
+    display:flex;
+
+    align-items:center;
+
+    gap:10px;
+
+    transition:.3s;
+
+}
+
+
+
+.actionButtons button:hover{
+
+    transform:translateY(-5px);
+
+}
+
+
+
+/* Different button colors */
+
+
+#refreshBtn{
+
+    background:#0ea5e9;
+
+}
+
+
+#resetBtn{
+
+    background:#ef4444;
+
+}
+
+
+#exportPDF{
+
+    background:#f97316;
+
+}
+
+
+#exportExcel{
+
+    background:#16a34a;
+
+}
+
+
+
+/* =========================
+   SEARCH & FILTER
+========================= */
+
+
+.searchFilter{
+
+    display:flex;
+
+    gap:20px;
+
+}
+
+
+
+#searchHabit,
+
+#filterHabit{
+
+    flex:1;
+
+    padding:16px 20px;
+
+    border:none;
+
+    outline:none;
+
+    border-radius:15px;
+
+    font-size:16px;
+
+    background:white;
+
+}
+
+
+
+#filterHabit{
+
+    cursor:pointer;
+
+}
+
+
+
+/* =========================
+   SECTION HEADER
+========================= */
+
+
+.sectionHeader{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    margin-bottom:20px;
+
+}
+
+
+
+.sectionHeader span{
+
+    color:#e0e7ff;
+
+    font-size:15px;
+
+}
+/* =====================================
+   CSS PART 3
+   PROGRESS + HABITS + CARDS
+===================================== */
+
+
+/* =========================
+   PROGRESS SECTION
+========================= */
+
+
+#progressText{
+
+    font-size:22px;
+
+    font-weight:700;
+
+    color:#fde68a;
+
+}
+
+
+
+.progressBar{
+
+    width:100%;
+
+    height:22px;
+
+    background:
+
+    rgba(255,255,255,.25);
+
+    border-radius:50px;
+
+    overflow:hidden;
+
+    margin:20px 0;
+
+}
+
+
+
+#progressFill{
+
+    height:100%;
+
+    width:0%;
+
+    border-radius:50px;
+
+    background:
+
+    linear-gradient(
+        90deg,
+        #22c55e,
+        #06b6d4
+    );
+
+    transition:1s ease;
+
+}
+
+
+
+#motivation{
+
+    text-align:center;
+
+    font-size:18px;
+
+    color:white;
+
+}
+
+
+
+/* =========================
+   CHART SECTION
+========================= */
+
+
+#habitChart{
+
+    max-height:350px;
+
+    padding:20px;
+
+    background:
+
+    rgba(255,255,255,.1);
+
+    border-radius:20px;
+
+}
+
+
+
+/* =========================
+   ACHIEVEMENT CARD
+========================= */
+
+
+.achievementCard{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:25px;
+
+}
+
+
+
+.achievementIcon{
+
+    width:100px;
+
+    height:100px;
+
+    border-radius:50%;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    font-size:50px;
+
+    background:
+
+    rgba(255,255,255,.3);
+
+}
+
+
+
+.achievementCard h3{
+
+    margin:10px 0;
+
+    color:#fde68a;
+
+    font-size:28px;
+
+}
+
+
+
+.achievementCard p{
+
+    color:#e0e7ff;
+
+}
+
+
+
+/* =========================
+   QUOTE CARD
+========================= */
+
+
+.quoteCard{
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    gap:20px;
+
+    text-align:center;
+
+}
+
+
+
+.quoteCard i{
+
+    font-size:30px;
+
+    color:#fde68a;
+
+}
+
+
+
+.quoteCard p{
+
+    font-size:22px;
+
+    font-style:italic;
+
+    color:white;
+
+}
+
+
+
+/* =========================
+   HABIT CONTAINER
+========================= */
+
+
+#habitContainer{
+
+    display:grid;
+
+    grid-template-columns:
+
+    repeat(3,1fr);
+
+    gap:20px;
+
+}
+
+
+
+/* HABIT CARD */
+
+
+.habitCard{
+
+    padding:25px;
+
+    border-radius:25px;
+
+    background:
+
+    rgba(255,255,255,.18);
+
+    backdrop-filter:blur(15px);
+
+    border:
+
+    1px solid rgba(255,255,255,.25);
+
+    color:white;
+
+    transition:.3s;
+
+    animation:cardShow .5s ease;
+
+}
+
+
+
+.habitCard:hover{
+
+    transform:
+
+    translateY(-8px);
+
+}
+
+
+
+@keyframes cardShow{
+
+    from{
+
+        opacity:0;
+
+        transform:translateY(20px);
+
+    }
+
+
+    to{
+
+        opacity:1;
+
+        transform:translateY(0);
+
+    }
+
+}
+
+
+
+.habitCard h3{
+
+    font-size:22px;
+
+    margin-bottom:15px;
+
+}
+
+
+
+.habitCard p{
+
+    color:#e0e7ff;
+
+}
+
+
+
+/* =========================
+   HABIT BUTTONS
+========================= */
+
+
+.habitCard button{
+
+    margin-top:15px;
+
+    padding:10px 15px;
+
+    border:none;
+
+    border-radius:12px;
+
+    cursor:pointer;
+
+    font-weight:600;
+
+    transition:.3s;
+
+}
+
+
+
+.habitCard button:hover{
+
+    transform:scale(1.08);
+
+}
+
+
+
+.editBtn{
+
+    background:#facc15;
+
+    color:#422006;
+
+}
+
+
+
+.deleteBtn{
+
+    background:#ef4444;
+
+    color:white;
+
+}
+
+
+
+.completeBtn{
+
+    background:#22c55e;
+
+    color:white;
+
+}
+
+
+
+/* =========================
+   EMPTY STATE
+========================= */
+
+
+.emptyState{
+
+    text-align:center;
+
+    padding:40px;
+
+    color:#e0e7ff;
+
+}
+
+
+
+.emptyState i{
+
+    font-size:60px;
+
+    margin-bottom:15px;
+
+    color:#fde68a;
+
+}
+/* =====================================
+   CSS PART 4
+   FOOTER + THEME + RESPONSIVE
+===================================== */
+
+
+/* =========================
+   FOOTER
+========================= */
+
+
+.footer{
+
+    margin-top:40px;
+
+    padding:30px;
+
+    border-radius:30px;
+
+    background:
+
+    rgba(255,255,255,.18);
+
+    backdrop-filter:blur(20px);
+
+    border:
+
+    1px solid rgba(255,255,255,.25);
+
+    color:white;
+
+}
+
+
+
+.footerTop{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    gap:20px;
+
+}
+
+
+
+.footerLogo{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:15px;
+
+}
+
+
+
+.footerLogo i{
+
+    font-size:35px;
+
+    color:#f97316;
+
+}
+
+
+
+.footerLinks{
+
+    display:flex;
+
+    gap:20px;
+
+    flex-wrap:wrap;
+
+}
+
+
+
+.footerLinks a{
+
+    color:white;
+
+    text-decoration:none;
+
+    display:flex;
+
+    gap:8px;
+
+    align-items:center;
+
+    transition:.3s;
+
+}
+
+
+
+.footerLinks a:hover{
+
+    color:#fde68a;
+
+    transform:translateY(-3px);
+
+}
+
+
+
+.footer hr{
+
+    margin:25px 0;
+
+    border:none;
+
+    height:1px;
+
+    background:rgba(255,255,255,.3);
+
+}
+
+
+
+.footerBottom{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    flex-wrap:wrap;
+
+    color:#e0e7ff;
+
+}
+
+
+
+/* =========================
+   SMOOTH TRANSITIONS
+========================= */
+
+
+body,
+.glass,
+.statCard,
+.welcomeCard,
+.topCard,
+.habitCard,
+.footer,
+button,
+input,
+select{
+
+    transition:.4s ease;
+
+}
+
+
+
+/* =========================
+   DARK MODE 🌙
+========================= */
+
+
+body.dark{
+
+    background:
+
+    linear-gradient(
+        135deg,
+        #020617,
+        #111827,
+        #1e293b
+    );
+
+}
+
+
+
+/* Glass dark effect */
+
+
+body.dark .glass,
+body.dark .statCard,
+body.dark .welcomeCard,
+body.dark .topCard,
+body.dark .habitCard,
+body.dark .footer{
+
+
+    background:
+
+    rgba(15,23,42,.80);
+
+
+    border:
+
+    1px solid rgba(255,255,255,.12);
+
+
+}
+
+
+
+/* Text */
+
+
+body.dark h1,
+body.dark h2,
+body.dark h3,
+body.dark p,
+body.dark span{
+
+
+    color:white;
+
+}
+
+
+
+/* Inputs */
+
+
+body.dark input,
+body.dark select{
+
+
+    background:#1e293b;
+
+    color:white;
+
+
+}
+
+
+
+/* Theme button */
+
+
+body.dark #themeBtn{
+
+
+    background:#facc15;
+
+    color:#111827;
+
+
+}
+
+
+
+/* Dark mode small text */
+
+
+body.dark small{
+
+
+    color:#cbd5e1;
+
+}
+
+
+
+/* =========================
+   SCROLL BAR
+========================= */
+
+
+::-webkit-scrollbar{
+
+    width:10px;
+
+}
+
+
+
+::-webkit-scrollbar-track{
+
+    background:#e2e8f0;
+
+}
+
+
+
+::-webkit-scrollbar-thumb{
+
+    background:#6366f1;
+
+    border-radius:20px;
+
+}
+
+
+
+/* =========================
+   RESPONSIVE DESIGN
+========================= */
+
+
+/* Tablets */
+
+
+@media(max-width:900px){
+
+
+    .header{
+
+        flex-direction:column;
+
+        align-items:flex-start;
+
+    }
+
+
+    .headerRight{
+
+        width:100%;
+
+        flex-wrap:wrap;
+
+    }
+
+
+    .stats{
+
+        grid-template-columns:
+
+        repeat(2,1fr);
+
+    }
+
+
+    #habitContainer{
+
+        grid-template-columns:
+
+        repeat(2,1fr);
+
+    }
+
+
+}
+
+
+
+
+/* Mobile */
+
+
+@media(max-width:600px){
+
+
+    .container{
+
+        width:95%;
+
+    }
+
+
+
+    .headerLeft h1{
+
+        font-size:24px;
+
+    }
+
+
+
+    .welcomeCard{
+
+        flex-direction:column;
+
+        text-align:center;
+
+        gap:25px;
+
+    }
+
+
+
+    .welcomeCard h2{
+
+        font-size:24px;
+
+    }
+
+
+
+    .stats{
+
+        grid-template-columns:1fr;
+
+    }
+
+
+
+    #habitContainer{
+
+        grid-template-columns:1fr;
+
+    }
+
+
+
+    #habitForm{
+
+        flex-direction:column;
+
+    }
+
+
+
+    .searchFilter{
+
+        flex-direction:column;
+
+    }
+
+
+
+    .actionButtons button{
+
+        width:100%;
+
+        justify-content:center;
+
+    }
+
+
+
+    .footerTop{
+
+        flex-direction:column;
+
+        text-align:center;
+
+    }
+
+
+
+    .footerBottom{
+
+        flex-direction:column;
+
+        gap:10px;
+
+        text-align:center;
+
+    }
+
+
+}
+/* Fix Input Text Visibility */
+
+input,
+select,
+textarea{
+
+    color:#111827 !important;
+
+    background:white;
+
+}
+
+
+
+input::placeholder{
+
+    color:#6b7280;
+}

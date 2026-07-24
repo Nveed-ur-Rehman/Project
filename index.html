@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Habit Tracker Dashboard</title>
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <!-- Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+    <!-- ========================= -->
+    <!-- MAIN CONTAINER -->
+    <!-- ========================= -->
+
+    <div class="container">
+
+        <!-- ========================= -->
+        <!-- HEADER -->
+        <!-- ========================= -->
+
+        <header class="header">
+
+            <!-- Left Side -->
+
+            <div class="headerLeft">
+
+                <div class="logo">
+
+                    <i class="fa-solid fa-fire"></i>
+
+                </div>
+
+                <div>
+
+                    <h1>Habit Tracker</h1>
+
+                    <p>Build Better Habits Every Day</p>
+
+                </div>
+
+            </div>
+
+            <!-- Right Side -->
+
+            <div class="headerRight">
+
+                <!-- Live Date -->
+
+                <div class="topCard">
+
+                    <i class="fa-solid fa-calendar-days"></i>
+
+                    <div>
+
+                        <small>Today's Date</small>
+
+                        <h3 id="currentDate"></h3>
+
+                    </div>
+
+                </div>
+
+                <!-- Live Clock -->
+
+                <div class="topCard">
+
+                    <i class="fa-solid fa-clock"></i>
+
+                    <div>
+
+                        <small>Current Time</small>
+
+                        <h3 id="clock"></h3>
+
+                    </div>
+
+                </div>
+
+                <!-- Theme Button -->
+
+                <button id="themeBtn" title="Toggle Theme">
+
+                    <i class="fa-solid fa-moon"></i>
+
+                </button>
+
+            </div>
+
+        </header>
+
+        <!-- ========================= -->
+        <!-- WELCOME SECTION -->
+        <!-- ========================= -->
+
+        <section class="welcomeCard">
+
+            <div>
+
+                <h2>
+
+                    👋 Welcome Back!
+
+                </h2>
+
+                <p>
+
+                    Small daily improvements lead to remarkable long-term
+                    success. Stay focused, stay consistent, and achieve your
+                    goals one habit at a time.
+
+                </p>
+
+            </div>
+
+            <div class="welcomeIcon">
+
+                <i class="fa-solid fa-seedling"></i>
+
+            </div>
+
+        </section>
+                <!-- ========================= -->
+        <!-- DASHBOARD STATISTICS -->
+        <!-- ========================= -->
+
+        <section class="stats">
+
+            <div class="statCard">
+
+                <i class="fa-solid fa-list-check"></i>
+
+                <div>
+
+                    <h2 id="totalHabits">0</h2>
+
+                    <p>Total Habits</p>
+
+                </div>
+
+            </div>
+
+            <div class="statCard">
+
+                <i class="fa-solid fa-fire"></i>
+
+                <div>
+
+                    <h2 id="bestStreak">0</h2>
+
+                    <p>Best Streak</p>
+
+                </div>
+
+            </div>
+
+            <div class="statCard">
+
+                <i class="fa-solid fa-circle-check"></i>
+
+                <div>
+
+                    <h2 id="completedHabits">0</h2>
+
+                    <p>Completed</p>
+
+                </div>
+
+            </div>
+
+            <div class="statCard">
+
+                <i class="fa-solid fa-chart-line"></i>
+
+                <div>
+
+                    <h2 id="weeklyPercentage">0%</h2>
+
+                    <p>Weekly Progress</p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- ========================= -->
+        <!-- ADD HABIT -->
+        <!-- ========================= -->
+
+        <section class="glass addSection">
+
+            <h2>
+
+                <i class="fa-solid fa-plus"></i>
+
+                Add New Habit
+
+            </h2>
+
+            <form id="habitForm">
+
+                <input
+
+                    type="text"
+
+                    id="habitInput"
+
+                    placeholder="Enter a new habit..."
+
+                    required
+
+                >
+
+                <button type="submit">
+
+                    <i class="fa-solid fa-plus"></i>
+
+                    Add Habit
+
+                </button>
+
+            </form>
+
+        </section>
+
+        <!-- ========================= -->
+        <!-- QUICK ACTIONS -->
+        <!-- ========================= -->
+
+        <section class="glass">
+
+            <h2>
+
+                <i class="fa-solid fa-bolt"></i>
+
+                Quick Actions
+
+            </h2>
+
+            <div class="actionButtons">
+
+                <button id="refreshBtn">
+
+                    <i class="fa-solid fa-rotate"></i>
+
+                    Refresh
+
+                </button>
+
+                <button id="resetBtn">
+
+                    <i class="fa-solid fa-trash"></i>
+
+                    Reset
+
+                </button>
+            </div>
+
+        </section>
+
+        <!-- ========================= -->
+        <!-- SEARCH & FILTER -->
+        <!-- ========================= -->
+
+        <section class="glass">
+
+            <h2>
+
+                <i class="fa-solid fa-magnifying-glass"></i>
+
+                Search & Filter
+
+            </h2>
+
+            <div class="searchFilter">
+
+                <input
+
+                    type="text"
+
+                    id="searchHabit"
+
+                    placeholder="🔍 Search your habits..."
+
+                >
+
+                <select id="filterHabit">
+
+                    <option value="all">
+
+                        All Habits
+
+                    </option>
+
+                    <option value="completed">
+
+                        Completed
+
+                    </option>
+
+                    <option value="pending">
+
+                        Pending
+
+                    </option>
+
+                </select>
+
+            </div>
+
+        </section>
+                <!-- ========================= -->
+        <!-- WEEKLY PROGRESS -->
+        <!-- ========================= -->
+
+        <section class="glass">
+
+            <div class="sectionHeader">
+
+                <h2>
+
+                    <i class="fa-solid fa-chart-simple"></i>
+
+                    Weekly Progress
+
+                </h2>
+
+                <span id="progressText">0%</span>
+
+            </div>
+
+            <div class="progressBar">
+
+                <div id="progressFill"></div>
+
+            </div>
+
+            <p id="motivation">
+
+                💪 Start your first habit today!
+
+            </p>
+
+        </section>
+
+       
+
+        <!-- ========================= -->
+        <!-- ACHIEVEMENT -->
+        <!-- ========================= -->
+
+        <section class="glass achievementCard">
+
+            <div class="achievementIcon">
+
+                🏆
+
+            </div>
+
+            <div>
+
+                <h2>
+
+                    Achievement Badge
+
+                </h2>
+
+                <h3 id="badge">
+
+                    Beginner
+
+                </h3>
+
+                <p>
+
+                    Complete more habits to unlock
+                    higher achievement levels.
+
+                </p>
+
+            </div>
+
+        </section>
+
+        <!-- ========================= -->
+        <!-- QUOTE OF THE DAY -->
+        <!-- ========================= -->
+
+        <section class="glass quoteCard">
+
+            <i class="fa-solid fa-quote-left"></i>
+
+            <p id="quote">
+
+                Success is the sum of small efforts,
+                repeated day after day.
+
+            </p>
+
+            <i class="fa-solid fa-quote-right"></i>
+
+        </section>
+
+        <!-- ========================= -->
+        <!-- YOUR HABITS -->
+        <!-- ========================= -->
+
+        <section class="glass">
+
+            <div class="sectionHeader">
+
+                <h2>
+
+                    <i class="fa-solid fa-list-check"></i>
+
+                    Your Habits
+
+                </h2>
+
+                <span>
+
+                    Track your daily consistency
+
+                </span>
+
+            </div>
+
+            <div id="habitContainer">
+
+            </div>
+
+        </section>
+                <!-- ========================= -->
+        <!-- FOOTER -->
+        <!-- ========================= -->
+
+        <footer class="footer">
+
+            <div class="footerTop">
+
+                <div class="footerLogo">
+
+                    <i class="fa-solid fa-fire"></i>
+
+                    <h2>Habit Tracker</h2>
+
+                </div>
+
+                <div class="footerLinks">
+
+                    <a href="#">
+
+                        <i class="fa-solid fa-house"></i>
+
+                        Home
+
+                    </a>
+
+                    <a href="#">
+
+                        <i class="fa-solid fa-chart-line"></i>
+
+                        Dashboard
+
+                    </a>
+
+                    <a href="#">
+
+                        <i class="fa-solid fa-circle-question"></i>
+
+                        Help
+
+                    </a>
+
+                    <a href="#">
+
+                        <i class="fa-solid fa-envelope"></i>
+
+                        Contact
+
+                    </a>
+
+                </div>
+
+            </div>
+
+            <hr>
+
+            <div class="footerBottom">
+
+                <p>
+
+                    © 2026 Habit Tracker Dashboard
+
+                </p>
+
+                <p>
+
+                    Developed by <strong> Naveed ur Rehman</strong>
+
+                </p>
+
+                <p>
+
+                    Software Engineering Student
+
+                </p>
+
+            </div>
+
+        </footer>
+
+    </div>
+
+    <!-- ========================= -->
+    <!-- JAVASCRIPT -->
+    <!-- ========================= -->
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
